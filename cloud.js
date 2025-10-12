@@ -18,15 +18,11 @@ AV.Cloud.define('wechatLogin', async (request) => {
   }
 
   try {
-    // 1. 调用微信API换取openid（使用 AV.Cloud.httpRequest）
+    // 1. 调用微信API换取openid（使用 fetch）
     const url = `https://api.weixin.qq.com/sns/jscode2session?appid=${WX_CONFIG.appid}&secret=${WX_CONFIG.secret}&js_code=${code}&grant_type=authorization_code`;
 
-    const response = await AV.Cloud.httpRequest({
-      method: 'GET',
-      url: url
-    });
-
-    const data = JSON.parse(response.text);
+    const response = await fetch(url);
+    const data = await response.json();
     const { openid, session_key, errcode, errmsg } = data;
 
     if (errcode) {
