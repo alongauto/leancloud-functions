@@ -1,0 +1,43 @@
+plugins {
+    id 'groovy'
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(11)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation "org.codehaus.groovy:groovy-all:${groovyVersion}"
+    implementation 'com.zaxxer:HikariCP:5.1.0'
+    implementation 'mysql:mysql-connector-j:8.2.0'
+    implementation 'org.postgresql:postgresql:42.6.0'
+    implementation 'com.oracle.database.jdbc:ojdbc8:23.2.0.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+    implementation "org.slf4j:slf4j-api:${slf4jVersion}"
+    implementation "ch.qos.logback:logback-classic:${logbackVersion}"
+    implementation 'commons-codec:commons-codec:1.16.0'
+
+    testImplementation "org.spockframework:spock-core:${spockVersion}"
+}
+
+application {
+    mainClass = 'com.example.sync.SyncManager'
+}
+
+configurations.all {
+    resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
